@@ -480,35 +480,51 @@ replayStoryBtn.addEventListener("click", () => {
 
 
 
-/* BACKGROUND MUSIC CONTROL */
+/* =================================
+   BACKGROUND MUSIC PLAYER
+================================= */
 
-const backgroundMusic =
-  document.getElementById("backgroundMusic");
+const backgroundMusic = document.getElementById("backgroundMusic");
+const musicToggle = document.getElementById("musicToggle");
 
-const musicToggle =
-  document.getElementById("musicToggle");
+if (backgroundMusic && musicToggle) {
 
-musicToggle.addEventListener("click", async () => {
-  if (backgroundMusic.paused) {
-    try {
-      await backgroundMusic.play();
+  musicToggle.addEventListener("click", async function () {
 
-      musicToggle.classList.add("playing");
-      musicToggle.innerHTML = "♫ <span>Pause Music</span>";
-      musicToggle.setAttribute("aria-label", "Pause music");
+    if (backgroundMusic.paused) {
 
-    } catch (error) {
-      musicToggle.innerHTML = "♫ <span>Tap to Play</span>";
+      try {
+        backgroundMusic.volume = 0.7;
+        await backgroundMusic.play();
+
+        musicToggle.classList.add("playing");
+        musicToggle.innerHTML = '♫ <span>Pause Music</span>';
+        musicToggle.setAttribute("aria-label", "Pause music");
+
+      } catch (error) {
+
+        console.error("Music playback error:", error);
+
+        musicToggle.innerHTML = '♫ <span>Tap to Play</span>';
+      }
+
+    } else {
+
+      backgroundMusic.pause();
+
+      musicToggle.classList.remove("playing");
+      musicToggle.innerHTML = '♫ <span>Play Music</span>';
+      musicToggle.setAttribute("aria-label", "Play music");
+
     }
 
-  } else {
-    backgroundMusic.pause();
+  });
 
+  backgroundMusic.addEventListener("ended", function () {
     musicToggle.classList.remove("playing");
-    musicToggle.innerHTML = "♫ <span>Play Music</span>";
-    musicToggle.setAttribute("aria-label", "Play music");
-  }
-});  
+  });
+
+}
 
 /* PASSWORD VERIFICATION */
 
